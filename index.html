@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 Renew + Joy + Purpose</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Lora for serene watercolor editorial feel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Lora', 'serif'],
+          },
+          colors: {
+            cream: '#FAF7F0',
+            'cream-card': '#FFFDFA',
+            'sky-soft': '#E6F2F8',
+            'sky-mid': '#5B9AB8',
+            'sky-deep': '#356E8A',
+            'gold-soft': '#FDF2DC',
+            'gold-mid': '#D89B3C',
+            'gold-deep': '#A8701D',
+            'sage-soft': '#EAF2EA',
+            'sage-mid': '#6B8F6B',
+            'sage-deep': '#446344',
+            'ink-soft': '#4A4E4D',
+            'ink-muted': '#767B79',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Subtle watercolor background wash */
+    body {
+      background-color: #FAF7F0;
+      background-image:
+        radial-gradient(at 10% 10%, rgba(230, 242, 248, 0.75) 0px, transparent 50%),
+        radial-gradient(at 90% 15%, rgba(253, 242, 220, 0.75) 0px, transparent 50%),
+        radial-gradient(at 50% 90%, rgba(234, 242, 234, 0.75) 0px, transparent 55%);
+      background-attachment: fixed;
+      color: #4A4E4D;
+    }
+
+    /* Gentle breathing animation for 3 Slow Breaths */
+    @keyframes breatheCircle {
+      0% { transform: scale(1); opacity: 0.75; }
+      40% { transform: scale(1.38); opacity: 1; }
+      55% { transform: scale(1.38); opacity: 0.95; }
+      100% { transform: scale(1); opacity: 0.75; }
+    }
+    .breathing-active {
+      animation: breatheCircle 8s ease-in-out infinite;
+    }
+
+    /* Slip dropping into Let-Go Jar animation */
+    @keyframes dropIntoJar {
+      0% { transform: translateY(-70px) rotate(-12deg) scale(0.95); opacity: 0; }
+      30% { opacity: 1; }
+      80% { transform: translateY(10px) rotate(6deg) scale(0.92); opacity: 1; }
+      100% { transform: translateY(0) rotate(var(--slip-rot, 3deg)) scale(1); opacity: 1; }
+    }
+    .slip-drop {
+      animation: dropIntoJar 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Release jar fade-up mist animation */
+    @keyframes floatAway {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-90px) scale(0.75); opacity: 0; }
+    }
+    .slip-release {
+      animation: floatAway 0.75s ease-out forwards;
+    }
+
+    /* Subtle tab transition */
+    .panel-fade {
+      animation: fadeIn 0.35s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(118, 123, 121, 0.25); border-radius: 9999px; }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-gold-soft selection:text-ink-soft">
+
+  <!-- Soft Toast Notification (replaces alert/confirm) -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-2">
+    <div id="toast-inner" class="px-5 py-2.5 rounded-full bg-white/95 backdrop-blur-md shadow-lg border border-stone-200/80 text-sm font-medium text-ink-soft flex items-center gap-2">
+      <span id="toast-icon">✨</span>
+      <span id="toast-msg">Saved</span>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+
+    <!-- Header -->
+    <header class="text-center mb-7">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/75 border border-stone-200/70 text-xs font-medium tracking-wider uppercase text-ink-muted mb-3 shadow-sm">
+        <span>☀️ Renew</span>
+        <span class="text-stone-300">•</span>
+        <span>🌼 Joy</span>
+        <span class="text-stone-300">•</span>
+        <span>🧭 Purpose</span>
+      </div>
+      <h1 class="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-stone-800">
+        2027 Renew + Joy + Purpose
+      </h1>
+      <p class="mt-1.5 text-sm sm:text-base text-ink-muted">
+        A gentle companion for renewable thoughts, everyday wonder, and living fully.
+      </p>
+    </header>
+
+    <!-- 2027 Reminder Banner -->
+    <section class="mb-8 rounded-3xl bg-gradient-to-r from-sky-soft/90 via-gold-soft/90 to-sage-soft/90 border border-white/80 shadow-sm p-5 sm:p-6 flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+      <div class="w-12 h-12 rounded-2xl bg-white/80 shadow-sm flex items-center justify-center shrink-0 text-2xl" aria-hidden="true">
+        🏮
+      </div>
+      <div>
+        <div class="text-xs font-semibold uppercase tracking-widest text-gold-deep mb-0.5">
+          2027 Reminder
+        </div>
+        <p class="font-serif italic text-base sm:text-lg text-stone-700 leading-relaxed">
+          “Every morning offers a fresh thought, a reason to smile, and a chance to enjoy this beautiful world.”
+        </p>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav aria-label="Vision Pillars" class="grid grid-cols-3 gap-2.5 sm:gap-4 mb-8">
+      <button
+        type="button"
+        data-tab="renew"
+        onclick="switchTab('renew')"
+        class="tab-btn group rounded-2xl p-3 sm:p-4 text-left transition-all duration-200 border shadow-sm cursor-pointer bg-white border-sky-mid/40 ring-2 ring-sky-soft"
+      >
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-lg sm:text-xl">🌅</span>
+          <span class="hidden sm:inline-block text-[11px] font-medium px-2 py-0.5 rounded-full bg-sky-soft text-sky-deep">2 practices</span>
+        </div>
+        <div class="font-serif font-semibold text-sm sm:text-base text-sky-deep">Renew</div>
+        <div class="text-[11px] sm:text-xs text-ink-muted truncate">Fresh thoughts & letting go</div>
+      </button>
+
+      <button
+        type="button"
+        data-tab="joy"
+        onclick="switchTab('joy')"
+        class="tab-btn group rounded-2xl p-3 sm:p-4 text-left transition-all duration-200 border shadow-sm cursor-pointer bg-white/65 border-stone-200/70 hover:bg-white"
+      >
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-lg sm:text-xl">🌼</span>
+          <span class="hidden sm:inline-block text-[11px] font-medium px-2 py-0.5 rounded-full bg-gold-soft text-gold-deep">2 practices</span>
+        </div>
+        <div class="font-serif font-semibold text-sm sm:text-base text-gold-deep">Joy</div>
+        <div class="text-[11px] sm:text-xs text-ink-muted truncate">Wonders & connection</div>
+      </button>
+
+      <button
+        type="button"
+        data-tab="purpose"
+        onclick="switchTab('purpose')"
+        class="tab-btn group rounded-2xl p-3 sm:p-4 text-left transition-all duration-200 border shadow-sm cursor-pointer bg-white/65 border-stone-200/70 hover:bg-white"
+      >
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-lg sm:text-xl">🌿</span>
+          <span class="hidden sm:inline-block text-[11px] font-medium px-2 py-0.5 rounded-full bg-sage-soft text-sage-deep">2 practices</span>
+        </div>
+        <div class="font-serif font-semibold text-sm sm:text-base text-sage-deep">Purpose</div>
+        <div class="text-[11px] sm:text-xs text-ink-muted truncate">Curiosity & green space</div>
+      </button>
+    </nav>
+
+    <!-- =========================================================
+         TAB 1: RENEW (Morning Reset Ritual + Let-Go Jar)
+         ========================================================= -->
+    <main id="panel-renew" class="tab-panel panel-fade space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- 1. Morning Reset Ritual -->
+        <article class="bg-cream-card/90 backdrop-blur-sm rounded-3xl border border-sky-mid/20 shadow-sm p-6 flex flex-col">
+          <div class="flex items-start justify-between gap-3 mb-4">
+            <div>
+              <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-sky-deep bg-sky-soft px-2.5 py-1 rounded-full mb-2">
+                Renew • Practice 1
+              </span>
+              <h2 class="font-serif text-xl sm:text-2xl font-semibold text-stone-800">
+                Morning Reset Ritual
+              </h2>
+              <p class="text-xs sm:text-sm text-ink-muted mt-1">
+                First ten minutes without screens—sunlight, three slow breaths, and one fresh thought.
+              </p>
+            </div>
+          </div>
+
+          <!-- 10-Minute Timer -->
+          <div class="rounded-2xl bg-sky-soft/60 border border-sky-mid/15 p-5 text-center mb-5">
+            <div class="text-xs uppercase tracking-wider text-sky-deep font-medium mb-1">
+              Screen-Free Sunlight Timer
+            </div>
+            <div id="timer-display" class="font-serif text-4xl sm:text-5xl font-semibold text-sky-deep tracking-wide my-2">
+              10:00
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-2 mt-3">
+              <button
+                type="button"
+                id="timer-toggle-btn"
+                onclick="toggleTimer()"
+                class="px-4 py-2 rounded-xl bg-sky-mid hover:bg-sky-deep text-white text-sm font-medium transition shadow-sm cursor-pointer"
+              >
+                Start 10 Min
+              </button>
+              <button
+                type="button"
+                onclick="resetTimer()"
+                class="px-4 py-2 rounded-xl bg-white hover:bg-stone-50 text-ink-soft border border-stone-200 text-sm font-medium transition cursor-pointer"
+              >
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <!-- Guided 3 Slow Breaths -->
+          <div class="rounded-2xl bg-white border border-stone-200/70 p-4 mb-5 flex flex-col sm:flex-row items-center gap-4">
+            <div class="relative w-24 h-24 shrink-0 flex items-center justify-center">
+              <div id="breath-circle" class="w-16 h-16 rounded-full bg-gradient-to-br from-sky-soft to-sky-mid/40 border border-sky-mid/30 transition-transform"></div>
+              <span id="breath-count" class="absolute font-serif text-sm font-semibold text-sky-deep">
+                0/3
+              </span>
+            </div>
+            <div class="text-center sm:text-left flex-1">
+              <h3 class="font-medium text-sm text-stone-800">Guided 3 Slow Breaths</h3>
+              <p id="breath-instruction" class="text-xs text-ink-muted mt-0.5 mb-3">
+                Press the button to begin a calm inhale, hold, and exhale cycle.
+              </p>
+              <button
+                type="button"
+                id="breath-btn"
+                onclick="startGuidedBreaths()"
+                class="px-4 py-2 rounded-xl bg-sky-soft hover:bg-sky-mid/20 text-sky-deep text-xs sm:text-sm font-medium transition cursor-pointer"
+              >
+                Begin 3 Slow Breaths
+              </button>
+            </div>
+          </div>
+
+          <!-- Daily Fresh Thought -->
+          <div class="mt-auto">
+            <label for="fresh-thought-select" class="block text-xs font-semibold uppercase tracking-wider text-ink-muted mb-2">
+              Today’s Fresh Thought
+            </label>
+            <select
+              id="fresh-thought-select"
+              onchange="applyPresetThought(this.value)"
+              class="w-full rounded-xl bg-white border border-stone-200 px-3 py-2 text-sm text-ink-soft focus:outline-none focus:ring-2 focus:ring-sky-mid/40 mb-2.5"
+            >
+              <option value="">Choose a gentle preset...</option>
+              <option value="I will meet today with patience and curiosity.">I will meet today with patience and curiosity.</option>
+              <option value="Small, kind steps are more than enough today.">Small, kind steps are more than enough today.</option>
+              <option value="I give myself permission to move at a human pace.">I give myself permission to move at a human pace.</option>
+              <option value="There is something quiet and good waiting to be noticed today.">There is something quiet and good waiting to be noticed today.</option>
+              <option value="I release what felt heavy yesterday and begin fresh.">I release what felt heavy yesterday and begin fresh.</option>
+            </select>
+            <div class="flex gap-2">
+              <input
+                id="fresh-thought-input"
+                type="text"
+                placeholder="Or write your own fresh thought for today..."
+                class="flex-1 rounded-xl bg-white border border-stone-200 px-3.5 py-2.5 text-sm text-ink-soft placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-sky-mid/40"
+              />
+              <button
+                type="button"
+                onclick="saveFreshThought()"
+                class="px-4 py-2.5 rounded-xl bg-sky-mid hover:bg-sky-deep text-white text-sm font-medium transition shadow-sm shrink-0 cursor-pointer"
+              >
+                Save
+              </button>
+            </div>
+            <div id="saved-thought-banner" class="hidden mt-3 rounded-xl bg-sky-soft/70 border border-sky-mid/20 px-4 py-2.5 text-sm font-serif italic text-sky-deep"></div>
+          </div>
+        </article>
+
+        <!-- 2. Let-Go Jar -->
+        <article class="bg-cream-card/90 backdrop-blur-sm rounded-3xl border border-sky-mid/20 shadow-sm p-6 flex flex-col">
+          <div class="flex items-start justify-between gap-3 mb-4">
+            <div>
+              <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-sky-deep bg-sky-soft px-2.5 py-1 rounded-full mb-2">
+                Renew • Practice 2
+              </span>
+              <h2 class="font-serif text-xl sm:text-2xl font-semibold text-stone-800">
+                Let-Go Jar
+              </h2>
+              <p class="text-xs sm:text-sm text-ink-muted mt-1">
+                Write down worries, regrets, or old habits on small slips so your mind keeps making room for lighter ideas.
+              </p>
+            </div>
+            <div class="shrink-0 text-right">
+              <div id="jar-count-badge" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-sky-soft text-sky-deep text-xs font-semibold">
+                0 slips
+              </div>
+            </div>
+          </div>
+
+          <!-- Add slip input -->
+          <div class="flex gap-2 mb-5">
+            <input
+              id="jar-input"
+              type="text"
+              placeholder="Write a worry, regret, or old habit..."
+              onkeydown="if(event.key==='Enter') addJarSlip()"
+              class="flex-1 rounded-xl bg-white border border-stone-200 px-3.5 py-2.5 text-sm text-ink-soft placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-sky-mid/40"
+            />
+            <button
+              type="button"
+              onclick="addJarSlip()"
+              class="px-4 py-2.5 rounded-xl bg-sky-mid hover:bg-sky-deep text-white text-sm font-medium transition shadow-sm shrink-0 cursor-pointer"
+            >
+              Drop In
+            </button>
+          </div>
+
+          <!-- Visual Glass Jar -->
+          <div class="relative flex-1 min-h-[240px] flex flex-col items-center justify-end pb-2">
+            <!-- Jar Lid -->
+            <div class="w-32 h-5 rounded-t-xl bg-gradient-to-b from-amber-200/90 to-amber-300/80 border border-amber-400/50 shadow-sm z-10"></div>
+            <div class="w-36 h-2.5 rounded-full bg-amber-300/90 border border-amber-400/50 -mt-1 z-10"></div>
+            <!-- Jar Body -->
+            <div class="relative w-full max-w-[300px] h-56 rounded-b-[42px] rounded-t-2xl bg-gradient-to-b from-white/75 via-sky-soft/35 to-sky-soft/60 border-2 border-sky-mid/25 shadow-inner overflow-hidden flex flex-col justify-end p-3.5">
+              <!-- Subtle glass reflection -->
+              <div class="pointer-events-none absolute top-3 left-3 w-3 h-36 rounded-full bg-white/50"></div>
+              <!-- Slips container -->
+              <div id="jar-slips-container" class="flex flex-wrap-reverse content-start justify-center gap-2 z-10 max-h-full overflow-y-auto py-1">
+                <!-- Slips rendered by JS -->
+              </div>
+              <div id="jar-empty-msg" class="text-center text-xs text-ink-muted italic my-auto px-4">
+                Your jar is clear and light. Add anything you’re ready to set down.
+              </div>
+            </div>
+          </div>
+
+          <!-- Release & Clear -->
+          <div class="mt-4 flex items-center justify-between gap-3 pt-4 border-t border-stone-200/70">
+            <span class="text-xs text-ink-muted">
+              Letting go creates space for renewal.
+            </span>
+            <button
+              type="button"
+              id="release-jar-btn"
+              onclick="releaseJar()"
+              class="px-4 py-2 rounded-xl bg-sky-soft hover:bg-sky-mid hover:text-white text-sky-deep text-xs sm:text-sm font-medium transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              Release & Clear
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </main>
+
+    <!-- =========================================================
+         TAB 2: JOY (Everyday Wonder Log + Unhurried Connection)
+         ========================================================= -->
+    <main id="panel-joy" class="tab-panel hidden panel-fade space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- 3. Everyday Wonder Log -->
+        <article class="bg-cream-card/90 backdrop-blur-sm rounded-3xl border border-gold-mid/20 shadow-sm p-6 flex flex-col">
+          <div class="mb-4">
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-gold-deep bg-gold-soft px-2.5 py-1 rounded-full mb-2">
+              Joy • Practice 1
+            </span>
+            <h2 class="font-serif text-xl sm:text-2xl font-semibold text-stone-800">
+              Everyday Wonder Log
+            </h2>
+            <p class="text-xs sm:text-sm text-ink-muted mt-1">
+              Note one small thing each evening that made life feel rich—good food, rain on leaves, music, or an unexpected smile.
+            </p>
+          </div>
+
+          <!-- Add Wonder Form -->
+          <div class="rounded-2xl bg-gold-soft/50 border border-gold-mid/15 p-4 mb-5 space-y-3">
+            <textarea
+              id="wonder-input"
+              rows="2"
+              placeholder="What small moment made today feel rich?"
+              class="w-full rounded-xl bg-white border border-stone-200 px-3.5 py-2.5 text-sm text-ink-soft placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-gold-mid/40 resize-none"
+            ></textarea>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-1.5" id="wonder-tags">
+                <button type="button" data-tag="Nature" onclick="selectWonderTag('Nature')" class="wonder-tag-btn px-2.5 py-1 rounded-full text-xs font-medium bg-gold-mid text-white cursor-pointer transition">🌿 Nature</button>
+                <button type="button" data-tag="Food" onclick="selectWonderTag('Food')" class="wonder-tag-btn px-2.5 py-1 rounded-full text-xs font-medium bg-white text-ink-muted border border-stone-200 cursor-pointer transition">🍵 Food</button>
+                <button type="button" data-tag="Music" onclick="selectWonderTag('Music')" class="wonder-tag-btn px-2.5 py-1 rounded-full text-xs font-medium bg-white text-ink-muted border border-stone-200 cursor-pointer transition">🎵 Music</button>
+                <button type="button" data-tag="Kindness" onclick="selectWonderTag('Kindness')" class="wonder-tag-btn px-2.5 py-1 rounded-full text-xs font-medium bg-white text-ink-muted border border-stone-200 cursor-pointer transition">😊 Kindness</button>
+              </div>
+              <button
+                type="button"
+                onclick="addWonder()"
+                class="px-4 py-2 rounded-xl bg-gold-mid hover:bg-gold-deep text-white text-xs sm:text-sm font-medium transition shadow-sm cursor-pointer"
+              >
+                Save Wonder
+              </button>
+            </div>
+          </div>
+
+          <!-- Wonder Timeline Feed -->
+          <div id="wonder-list" class="space-y-3 max-h-80 overflow-y-auto pr-1">
+            <!-- Rendered by JS -->
+          </div>
+        </article>
+
+        <!-- 4. Unhurried Connection -->
+        <article class="bg-cream-card/90 backdrop-blur-sm rounded-3xl border border-gold-mid/20 shadow-sm p-6 flex flex-col">
+          <div class="mb-4">
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-gold-deep bg-gold-soft px-2.5 py-1 rounded-full mb-2">
+              Joy • Practice 2
+            </span>
+            <h2 class="font-serif text-xl sm:text-2xl font-semibold text-stone-800">
+              Unhurried Connection
+            </h2>
+            <p class="text-xs sm:text-sm text-ink-muted mt-1">
+              Set aside regular time for unhurried meals, walks, or calls with people who make you feel calm and glad to be alive.
+            </p>
+          </div>
+
+          <!-- Quick Add Connection Form -->
+          <div class="rounded-2xl bg-gold-soft/50 border border-gold-mid/15 p-4 mb-5 space-y-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <input
+                id="conn-person"
+                type="text"
+                placeholder="With whom? (e.g., Amma, Maya)"
+                class="rounded-xl bg-white border border-stone-200 px-3 py-2 text-sm text-ink-soft placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-gold-mid/40"
+              />
+              <select
+                id="conn-type"
+                class="rounded-xl bg-white border border-stone-200 px-3 py-2 text-sm text-ink-soft focus:outline-none focus:ring-2 focus:ring-gold-mid/40"
+              >
+                <option value="Unhurried Meal">🍽️ Unhurried Meal</option>
+                <option value="Evening Walk">🚶 Evening Walk</option>
+                <option value="Warm Call">📞 Warm Call</option>
+                <option value="Tea & Chat">☕ Tea & Chat</option>
+              </select>
+            </div>
+            <div class="flex gap-2">
+              <input
+                id="conn-when"
+                type="text"
+                placeholder="When? (e.g., Sunday evening)"
+                onkeydown="if(event.key==='Enter') addConnection()"
+                class="flex-1 rounded-xl bg-white border border-stone-200 px-3 py-2 text-sm text-ink-soft placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-gold-mid/40"
+              />
+              <button
+                type="button"
+                onclick="addConnection()"
+                class="px-4 py-2 rounded-xl bg-gold-mid hover:bg-gold-deep text-white text-sm font-medium transition shadow-sm shrink-0 cursor-pointer"
+              >
+                Plan
+              </button>
+            </div>
+          </div>
+
+          <!-- Connections List -->
+          <div id="conn-list" class="space-y-2.5 max-h-80 overflow-y-auto pr-1">
+            <!-- Rendered by JS -->
+          </div>
+        </article>
+
+      </div>
+    </main>
+
+    <!-- =========================================================
+         TAB 3: PURPOSE (Curiosity Projects + Living Green Space)
+         ========================================================= -->
+    <main id="panel-purpose" class="tab-panel hidden panel-fade space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- 5. Curiosity Projects -->
+        <article class="bg-cream-card/90 backdrop-blur-sm rounded-3xl border border-sage-mid/20 shadow-sm p-6 flex flex-col">
+          <div class="mb-4">
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-sage-deep bg-sage-soft px-2.5 py-1 rounded-full mb-2">
+              Purpose • Practice 1
+            </span>
+            <h2 class="font-serif text-xl sm:text-2xl font-semibold text-stone-800">
+              Curiosity Projects
+            </h2>
+            <p class="text-xs sm:text-sm text-ink-muted mt-1">
+              One skill or creative hobby in 2027 purely for delight—zero pressure to turn it into output or income.
+            </p>
+          </div>
+
+          <!-- Active Project Card -->
+          <div class="rounded-2xl bg-sage-soft/65 border border-sage-mid/20 p-4 mb-5">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <label for="curiosity-title" class="text-xs font-semibold uppercase tracking-wider text-sage-deep">
+                My 2027 Delight Project
+              </label>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-white/80 text-sage-deep font-medium">
+                Zero Pressure
+              </span>
+            </div>
+            <div class="flex gap-2">
+              <input
+                id="curiosity-title"
+                type="text"
+                placeholder="e.g., Watercolor skies, baking sourdough, ukulele..."
+                class="flex-1 rounded-xl bg-white border border-stone-200 px-3.5 py-2 text-sm text-ink-soft placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-sage-mid/40"
+              />
+              <button
+                type="button"
+                onclick="saveCuriosityTitle()"
+                class="px-4 py-2 rounded-xl bg-sage-mid hover:bg-sage-deep text-white text-sm font-medium transition shadow-sm shrink-0 cursor-pointer"
+              >
+                Save
+              </button>
+            </div>
+            <p id="curiosity-display" class="hidden mt-2.5 font-serif text-base text-sage-deep"></p>
+          </div>
+
+          <!-- Add Gentle Milestone Note -->
+          <div class="flex gap-2 mb-4">
+            <input
+              id="milestone-input"
+              type="text"
+              placeholder="Add a joyful moment or gentle note..."
+              onkeydown="if(event.key==='Enter') addMilestone()"
+              class="flex-1 rounded-xl bg-white border border-stone-200 px-3.5 py-2 text-sm text-ink-soft placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-sage-mid/40"
+            />
+            <button
+              type="button"
+              onclick="addMilestone()"
+              class="px-4 py-2 rounded-xl bg-sage-soft hover:bg-sage-mid hover:text-white text-sage-deep text-sm font-medium transition cursor-pointer shrink-0"
+            >
+              Add Note
+            </button>
+          </div>
+
+          <!-- Milestones Timeline -->
+          <div id="milestone-list" class="space-y-2.5 max-h-64 overflow-y-auto pr-1">
+            <!-- Rendered by JS -->
+          </div>
+        </article>
+
+        <!-- 6. Living Green Space -->
+        <article class="bg-cream-card/90 backdrop-blur-sm rounded-3xl border border-sage-mid/20 shadow-sm p-6 flex flex-col">
+          <div class="mb-4">
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-sage-deep bg-sage-soft px-2.5 py-1 rounded-full mb-2">
+              Purpose • Practice 2
+            </span>
+            <h2 class="font-serif text-xl sm:text-2xl font-semibold text-stone-800">
+              Living Green Space
+            </h2>
+            <p class="text-xs sm:text-sm text-ink-muted mt-1">
+              Tend a few pots of herbs, flowers, or greens as a daily visual reminder of growth and renewal.
+            </p>
+          </div>
+
+          <!-- Add Plant Form -->
+          <div class="flex gap-2 mb-5">
+            <input
+              id="plant-name"
+              type="text"
+              placeholder="Add a plant (e.g., Tulsi, Mint, Jasmine)..."
+              onkeydown="if(event.key==='Enter') addPlant()"
+              class="flex-1 rounded-xl bg-white border border-stone-200 px-3.5 py-2.5 text-sm text-ink-soft placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-sage-mid/40"
+            />
+            <select
+              id="plant-icon"
+              class="rounded-xl bg-white border border-stone-200 px-2.5 py-2 text-base focus:outline-none focus:ring-2 focus:ring-sage-mid/40"
+              aria-label="Plant icon"
+            >
+              <option value="🌿">🌿</option>
+              <option value="🌱">🌱</option>
+              <option value="🌸">🌸</option>
+              <option value="🌼">🌼</option>
+              <option value="🪴">🪴</option>
+            </select>
+            <button
+              type="button"
+              onclick="addPlant()"
+              class="px-4 py-2.5 rounded-xl bg-sage-mid hover:bg-sage-deep text-white text-sm font-medium transition shadow-sm shrink-0 cursor-pointer"
+            >
+              Add
+            </button>
+          </div>
+
+          <!-- Plants Grid/List -->
+          <div id="plant-list" class="space-y-3 max-h-80 overflow-y-auto pr-1">
+            <!-- Rendered by JS -->
+          </div>
+        </article>
+
+      </div>
+    </main>
+
+    <!-- Gentle Footer -->
+    <footer class="mt-12 text-center text-xs text-ink-muted pb-6">
+      <p>Your reflections and progress stay privately in your browser via localStorage.</p>
+      <p class="mt-1 font-serif italic text-stone-500">Renew + Joy + Purpose = A Life Worth Living</p>
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // STORAGE & STATE MANAGEMENT
+    // =========================================================================
+    const STORAGE_KEY = 'vision_2027_rjp_v1';
+
+    function getTodayStr() {
+      return new Date().toISOString().split('T')[0];
+    }
+
+    function formatDisplayDate(isoStr) {
+      const d = new Date(isoStr);
+      if (isNaN(d.getTime())) return isoStr;
+      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+
+    const defaultState = {
+      freshThought: 'I will meet today with patience and curiosity.',
+      jarSlips: [
+        { id: 1, text: 'Rushing through quiet mornings', rot: -3 },
+        { id: 2, text: 'Overthinking old conversations', rot: 4 },
+      ],
+      wonders: [
+        {
+          id: 1,
+          text: 'Warm morning sunlight falling across the floor while drinking tea.',
+          tag: 'Nature',
+          date: getTodayStr(),
+        },
+        {
+          id: 2,
+          text: 'Listening to the rain on the leaves outside the window.',
+          tag: 'Nature',
+          date: getTodayStr(),
+        },
+      ],
+      connections: [
+        { id: 1, person: 'Family', type: 'Unhurried Meal', when: 'Sunday lunch', done: false },
+        { id: 2, person: 'A close friend', type: 'Warm Call', when: 'Friday evening', done: true },
+      ],
+      curiosityTitle: 'Watercolor nature journaling',
+      milestones: [
+        { id: 1, text: 'Bought a small pocket sketchbook and three soft brushes.', date: getTodayStr() },
+      ],
+      plants: [
+        { id: 1, name: 'Mint', icon: '🌿', streak: 3, lastWatered: null },
+        { id: 2, name: 'Jasmine', icon: '🌼', streak: 5, lastWatered: getTodayStr() },
+        { id: 3, name: 'Sweet Basil', icon: '🌱', streak: 2, lastWatered: null },
+      ],
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(defaultState));
+        return { ...JSON.parse(JSON.stringify(defaultState)), ...JSON.parse(raw) };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage quota errors gracefully
+      }
+    }
+
+    let state = loadState();
+    let selectedWonderTag = 'Nature';
+
+    // =========================================================================
+    // TOAST NOTIFICATION (Replaces alert/confirm)
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg, icon = '✨') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    // =========================================================================
+    // TAB NAVIGATION
+    // =========================================================================
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-panel').forEach((p) => p.classList.add('hidden'));
+      const activePanel = document.getElementById(`panel-${tab}`);
+      activePanel.classList.remove('hidden');
+
+      const tabStyles = {
+        renew: ['bg-white', 'border-sky-mid/40', 'ring-2', 'ring-sky-soft'],
+        joy: ['bg-white', 'border-gold-mid/40', 'ring-2', 'ring-gold-soft'],
+        purpose: ['bg-white', 'border-sage-mid/40', 'ring-2', 'ring-sage-soft'],
+      };
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        const isCurrent = btn.dataset.tab === tab;
+        btn.classList.remove(
+          'bg-white', 'bg-white/65', 'border-stone-200/70',
+          'border-sky-mid/40', 'ring-2', 'ring-sky-soft',
+          'border-gold-mid/40', 'ring-gold-soft',
+          'border-sage-mid/40', 'ring-sage-soft'
+        );
+        if (isCurrent) {
+          btn.classList.add(...tabStyles[tab]);
+        } else {
+          btn.classList.add('bg-white/65', 'border-stone-200/70');
+        }
+      });
+    }
+
+    // =========================================================================
+    // 1. RENEW — MORNING RESET RITUAL
+    // =========================================================================
+    let timerSeconds = 600;
+    let timerInterval = null;
+
+    function updateTimerDisplay() {
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const s = String(timerSeconds % 60).padStart(2, '0');
+      document.getElementById('timer-display').textContent = `${m}:${s}`;
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('timer-toggle-btn');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = 'Resume';
+      } else {
+        if (timerSeconds <= 0) timerSeconds = 600;
+        btn.textContent = 'Pause';
+        timerInterval = setInterval(() => {
+          timerSeconds--;
+          updateTimerDisplay();
+          if (timerSeconds <= 0) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            btn.textContent = 'Start 10 Min';
+            showToast('Morning reset complete. Step gently into your day.', '🌅');
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerSeconds = 600;
+      updateTimerDisplay();
+      document.getElementById('timer-toggle-btn').textContent = 'Start 10 Min';
+    }
+
+    // Guided 3 Slow Breaths
+    let breathTimeout = null;
+    let isBreathing = false;
+    function startGuidedBreaths() {
+      if (isBreathing) return;
+      isBreathing = true;
+      const circle = document.getElementById('breath-circle');
+      const countEl = document.getElementById('breath-count');
+      const instr = document.getElementById('breath-instruction');
+      const btn = document.getElementById('breath-btn');
+
+      btn.disabled = true;
+      btn.classList.add('opacity-50');
+      circle.classList.add('breathing-active');
+
+      let current = 1;
+      function runCycle() {
+        if (current > 3) {
+          circle.classList.remove('breathing-active');
+          countEl.textContent = '3/3';
+          instr.textContent = 'Three calm breaths complete. Notice how your shoulders feel.';
+          btn.disabled = false;
+          btn.classList.remove('opacity-50');
+          btn.textContent = 'Repeat 3 Breaths';
+          isBreathing = false;
+          showToast('Three slow breaths complete.', '🌬️');
+          return;
+        }
+        countEl.textContent = `${current}/3`;
+        instr.textContent = `Breath ${current}: Inhale slowly through your nose...`;
+        breathTimeout = setTimeout(() => {
+          instr.textContent = `Breath ${current}: Gently exhale...`;
+          breathTimeout = setTimeout(() => {
+            current++;
+            runCycle();
+          }, 4200);
+        }, 3800);
+      }
+      runCycle();
+    }
+
+    function applyPresetThought(val) {
+      if (!val) return;
+      document.getElementById('fresh-thought-input').value = val;
+    }
+
+    function saveFreshThought() {
+      const input = document.getElementById('fresh-thought-input');
+      const val = input.value.trim();
+      if (!val) {
+        showToast('Write or pick a fresh thought first.', '💭');
+        return;
+      }
+      state.freshThought = val;
+      saveState();
+      renderFreshThought();
+      showToast('Fresh thought set for today.', '☀️');
+    }
+
+    function renderFreshThought() {
+      const banner = document.getElementById('saved-thought-banner');
+      if (state.freshThought) {
+        banner.textContent = `“${state.freshThought}”`;
+        banner.classList.remove('hidden');
+        document.getElementById('fresh-thought-input').value = state.freshThought;
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 2. RENEW — LET-GO JAR
+    // =========================================================================
+    function renderJar() {
+      const container = document.getElementById('jar-slips-container');
+      const emptyMsg = document.getElementById('jar-empty-msg');
+      const badge = document.getElementById('jar-count-badge');
+      const releaseBtn = document.getElementById('release-jar-btn');
+
+      const count = state.jarSlips.length;
+      badge.textContent = `${count} ${count === 1 ? 'slip' : 'slips'}`;
+      releaseBtn.disabled = count === 0;
+
+      if (count === 0) {
+        container.innerHTML = '';
+        emptyMsg.classList.remove('hidden');
+        return;
+      }
+      emptyMsg.classList.add('hidden');
+
+      container.innerHTML = state.jarSlips
+        .map(
+          (slip) => `
+        <div
+          class="slip-item px-2.5 py-1.5 rounded-md bg-amber-50 border border-amber-200/80 shadow-sm text-[11px] text-stone-700 max-w-[140px] truncate"
+          style="transform: rotate(${slip.rot}deg); --slip-rot: ${slip.rot}deg;"
+          title="${escapeHtml(slip.text)}"
+        >
+          ${escapeHtml(slip.text)}
+        </div>
+      `
+        )
+        .join('');
+    }
+
+    function addJarSlip() {
+      const input = document.getElementById('jar-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const rot = Math.floor(Math.random() * 11) - 5;
+      state.jarSlips.push({ id: Date.now(), text, rot });
+      saveState();
+      input.value = '';
+      renderJar();
+
+      // Animate last dropped slip
+      const items = document.querySelectorAll('#jar-slips-container .slip-item');
+      if (items.length) {
+        items[items.length - 1].classList.add('slip-drop');
+      }
+      showToast('Dropped into the jar. Room made for lighter ideas.', '🍃');
+    }
+
+    function releaseJar() {
+      if (state.jarSlips.length === 0) return;
+      const items = document.querySelectorAll('#jar-slips-container .slip-item');
+      items.forEach((el, i) => {
+        setTimeout(() => el.classList.add('slip-release'), i * 50);
+      });
+      setTimeout(() => {
+        state.jarSlips = [];
+        saveState();
+        renderJar();
+        showToast('Released & cleared. Enjoy a lighter mind.', '🕊️');
+      }, 700);
+    }
+
+    // =========================================================================
+    // 3. JOY — EVERYDAY WONDER LOG
+    // =========================================================================
+    const tagEmojis = { Nature: '🌿', Food: '🍵', Music: '🎵', Kindness: '😊' };
+
+    function selectWonderTag(tag) {
+      selectedWonderTag = tag;
+      document.querySelectorAll('.wonder-tag-btn').forEach((btn) => {
+        if (btn.dataset.tag === tag) {
+          btn.classList.remove('bg-white', 'text-ink-muted', 'border', 'border-stone-200');
+          btn.classList.add('bg-gold-mid', 'text-white');
+        } else {
+          btn.classList.remove('bg-gold-mid', 'text-white');
+          btn.classList.add('bg-white', 'text-ink-muted', 'border', 'border-stone-200');
+        }
+      });
+    }
+
+    function addWonder() {
+      const input = document.getElementById('wonder-input');
+      const text = input.value.trim();
+      if (!text) {
+        showToast('Write one small moment of wonder first.', '🌼');
+        return;
+      }
+      state.wonders.unshift({
+        id: Date.now(),
+        text,
+        tag: selectedWonderTag,
+        date: getTodayStr(),
+      });
+      saveState();
+      input.value = '';
+      renderWonders();
+      showToast('Wonder saved to your log.', '🌼');
+    }
+
+    function deleteWonder(id) {
+      state.wonders = state.wonders.filter((w) => w.id !== id);
+      saveState();
+      renderWonders();
+    }
+
+    function renderWonders() {
+      const list = document.getElementById('wonder-list');
+      if (state.wonders.length === 0) {
+        list.innerHTML = `<p class="text-xs italic text-ink-muted text-center py-6">No wonders logged yet. Notice something small and lovely today.</p>`;
+        return;
+      }
+      list.innerHTML = state.wonders
+        .map(
+          (w) => `
+        <div class="rounded-2xl bg-white border border-gold-mid/15 p-3.5 shadow-sm flex flex-col gap-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full bg-gold-soft text-gold-deep">
+              ${tagEmojis[w.tag] || '✨'} ${escapeHtml(w.tag)}
+            </span>
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] text-ink-muted">${formatDisplayDate(w.date)}</span>
+              <button type="button" onclick="deleteWonder(${w.id})" class="text-stone-300 hover:text-stone-500 text-xs cursor-pointer" title="Remove">&times;</button>
+            </div>
+          </div>
+          <p class="text-sm text-stone-700 leading-relaxed">${escapeHtml(w.text)}</p>
+        </div>
+      `
+        )
+        .join('');
+    }
+
+    // =========================================================================
+    // 4. JOY — UNHURRIED CONNECTION
+    // =========================================================================
+    function addConnection() {
+      const personEl = document.getElementById('conn-person');
+      const typeEl = document.getElementById('conn-type');
+      const whenEl = document.getElementById('conn-when');
+
+      const person = personEl.value.trim();
+      const when = whenEl.value.trim() || 'Soon';
+      if (!person) {
+        showToast('Add who you’d like to connect with.', '💛');
+        return;
+      }
+      state.connections.unshift({
+        id: Date.now(),
+        person,
+        type: typeEl.value,
+        when,
+        done: false,
+      });
+      saveState();
+      personEl.value = '';
+      whenEl.value = '';
+      renderConnections();
+      showToast('Unhurried connection planned.', '☕');
+    }
+
+    function toggleConnection(id) {
+      const item = state.connections.find((c) => c.id === id);
+      if (!item) return;
+      item.done = !item.done;
+      saveState();
+      renderConnections();
+      if (item.done) showToast(`Enjoyed time with ${item.person}!`, '💛');
+    }
+
+    function deleteConnection(id) {
+      state.connections = state.connections.filter((c) => c.id !== id);
+      saveState();
+      renderConnections();
+    }
+
+    function renderConnections() {
+      const list = document.getElementById('conn-list');
+      if (state.connections.length === 0) {
+        list.innerHTML = `<p class="text-xs italic text-ink-muted text-center py-6">No plans yet. Schedule a slow meal, walk, or warm call.</p>`;
+        return;
+      }
+      list.innerHTML = state.connections
+        .map(
+          (c) => `
+        <div class="rounded-2xl bg-white border border-stone-200/80 px-3.5 py-3 flex items-center gap-3 transition ${c.done ? 'opacity-65' : ''}">
+          <button
+            type="button"
+            onclick="toggleConnection(${c.id})"
+            class="w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 transition cursor-pointer ${
+              c.done
+                ? 'bg-gold-mid border-gold-mid text-white'
+                : 'border-gold-mid/50 hover:border-gold-mid'
+            }"
+            aria-label="Toggle completed"
+          >
+            ${c.done ? '✓' : ''}
+          </button>
+          <div class="flex-1 min-w-0">
+            <div class="text-sm font-medium text-stone-800 ${c.done ? 'line-through' : ''}">
+              ${escapeHtml(c.type)} with ${escapeHtml(c.person)}
+            </div>
+            <div class="text-xs text-ink-muted">${escapeHtml(c.when)}</div>
+          </div>
+          <button type="button" onclick="deleteConnection(${c.id})" class="text-stone-300 hover:text-stone-500 text-sm cursor-pointer" title="Remove">&times;</button>
+        </div>
+      `
+        )
+        .join('');
+    }
+
+    // =========================================================================
+    // 5. PURPOSE — CURIOSITY PROJECTS
+    // =========================================================================
+    function saveCuriosityTitle() {
+      const input = document.getElementById('curiosity-title');
+      const val = input.value.trim();
+      if (!val) return;
+      state.curiosityTitle = val;
+      saveState();
+      renderCuriosity();
+      showToast('2027 curiosity project updated.', '🎨');
+    }
+
+    function addMilestone() {
+      const input = document.getElementById('milestone-input');
+      const text = input.value.trim();
+      if (!text) return;
+      state.milestones.unshift({
+        id: Date.now(),
+        text,
+        date: getTodayStr(),
+      });
+      saveState();
+      input.value = '';
+      renderCuriosity();
+      showToast('Gentle note added.', '✨');
+    }
+
+    function deleteMilestone(id) {
+      state.milestones = state.milestones.filter((m) => m.id !== id);
+      saveState();
+      renderCuriosity();
+    }
+
+    function renderCuriosity() {
+      const display = document.getElementById('curiosity-display');
+      const input = document.getElementById('curiosity-title');
+      input.value = state.curiosityTitle || '';
+      if (state.curiosityTitle) {
+        display.textContent = `Exploring: ${state.curiosityTitle}`;
+        display.classList.remove('hidden');
+      } else {
+        display.classList.add('hidden');
+      }
+
+      const list = document.getElementById('milestone-list');
+      if (state.milestones.length === 0) {
+        list.innerHTML = `<p class="text-xs italic text-ink-muted text-center py-6">No notes yet. Celebrate small discoveries whenever you feel like it.</p>`;
+        return;
+      }
+      list.innerHTML = state.milestones
+        .map(
+          (m) => `
+        <div class="rounded-2xl bg-white border border-sage-mid/15 p-3.5 flex items-start justify-between gap-3">
+          <div>
+            <p class="text-sm text-stone-700">${escapeHtml(m.text)}</p>
+            <span class="text-[11px] text-ink-muted mt-1 block">${formatDisplayDate(m.date)}</span>
+          </div>
+          <button type="button" onclick="deleteMilestone(${m.id})" class="text-stone-300 hover:text-stone-500 text-xs cursor-pointer" title="Remove">&times;</button>
+        </div>
+      `
+        )
+        .join('');
+    }
+
+    // =========================================================================
+    // 6. PURPOSE — LIVING GREEN SPACE
+    // =========================================================================
+    function addPlant() {
+      const nameEl = document.getElementById('plant-name');
+      const iconEl = document.getElementById('plant-icon');
+      const name = nameEl.value.trim();
+      if (!name) return;
+
+      state.plants.push({
+        id: Date.now(),
+        name,
+        icon: iconEl.value,
+        streak: 0,
+        lastWatered: null,
+      });
+      saveState();
+      nameEl.value = '';
+      renderPlants();
+      showToast(`${name} added to your green space.`, '🌱');
+    }
+
+    function waterPlant(id) {
+      const plant = state.plants.find((p) => p.id === id);
+      if (!plant) return;
+      const today = getTodayStr();
+      if (plant.lastWatered === today) {
+        showToast(`${plant.name} has already been tended today.`, '💧');
+        return;
+      }
+      plant.lastWatered = today;
+      plant.streak += 1;
+      saveState();
+      renderPlants();
+      showToast(`Tended ${plant.name}! Growing gently.`, '🌿');
+    }
+
+    function deletePlant(id) {
+      state.plants = state.plants.filter((p) => p.id !== id);
+      saveState();
+      renderPlants();
+    }
+
+    function renderPlants() {
+      const list = document.getElementById('plant-list');
+      const today = getTodayStr();
+
+      if (state.plants.length === 0) {
+        list.innerHTML = `<p class="text-xs italic text-ink-muted text-center py-6">Add your first potted herb, flower, or green to begin.</p>`;
+        return;
+      }
+
+      list.innerHTML = state.plants
+        .map((p) => {
+          const wateredToday = p.lastWatered === today;
+          const growthDots = Math.min(p.streak, 7);
+          const growthBar = Array.from({ length: 7 })
+            .map(
+              (_, i) =>
+                `<span class="w-2.5 h-2.5 rounded-full ${
+                  i < growthDots ? 'bg-sage-mid' : 'bg-sage-soft'
+                }"></span>`
+            )
+            .join('');
+
+          return `
+        <div class="rounded-2xl bg-white border border-sage-mid/15 p-4 flex items-center gap-3 shadow-sm">
+          <div class="w-11 h-11 rounded-2xl bg-sage-soft flex items-center justify-center text-2xl shrink-0">
+            ${p.icon}
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="font-medium text-sm text-stone-800 truncate">${escapeHtml(p.name)}</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-sage-soft text-sage-deep font-medium">
+                ${p.streak} ${p.streak === 1 ? 'day' : 'days'}
+              </span>
+            </div>
+            <div class="flex items-center gap-1 mt-1.5" title="Gentle growth rhythm">
+              ${growthBar}
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onclick="waterPlant(${p.id})"
+              class="px-3 py-1.5 rounded-xl text-xs font-medium transition cursor-pointer ${
+                wateredToday
+                  ? 'bg-sage-soft text-sage-deep'
+                  : 'bg-sage-mid hover:bg-sage-deep text-white shadow-sm'
+              }"
+            >
+              ${wateredToday ? 'Tended ✓' : 'Water'}
+            </button>
+            <button type="button" onclick="deletePlant(${p.id})" class="text-stone-300 hover:text-stone-500 text-sm cursor-pointer" title="Remove">&times;</button>
+          </div>
+        </div>
+      `;
+        })
+        .join('');
+    }
+
+    // =========================================================================
+    // UTILITY
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // =========================================================================
+    // INITIALIZE APP
+    // =========================================================================
+    function init() {
+      renderFreshThought();
+      renderJar();
+      renderWonders();
+      renderConnections();
+      renderCuriosity();
+      renderPlants();
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
